@@ -38,6 +38,21 @@ final class IntMiscTests: XCTestCase {
         XCTAssertEqual(5.sqrt(), 2)
         XCTAssertEqual(8.sqrt(), 2)
     }
+    func testFloorDivision() {
+        XCTAssertEqual(7.floor(dividing: 3), 2)
+        XCTAssertEqual((-7).floor(dividing: 3), -3)
+        XCTAssertEqual(7.floor(dividing: -3), -3)
+        XCTAssertEqual((-7).floor(dividing: -3), 2)
+        XCTAssertEqual((-1).floor(dividing: 3), -1)
+        XCTAssertEqual((-6).floor(dividing: 3), -2)
+        XCTAssertEqual(0.floor(dividing: -3), 0)
+    }
+    func testFloorDivisionAtIntLimits() {
+        XCTAssertEqual(1.floor(dividing: Int.max), 0)
+        XCTAssertEqual(Int.min.floor(dividing: Int.max), -2)
+        XCTAssertEqual(Int.max.floor(dividing: Int.min), -1)
+        XCTAssertEqual(Int.min.floor(dividing: 1), Int.min)
+    }
     func testPow() {
         XCTAssertEqual(2.pow(16), 65536)
         XCTAssertEqual(2.pow(16, mod: 256), 0)

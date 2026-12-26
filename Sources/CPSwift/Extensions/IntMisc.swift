@@ -9,6 +9,14 @@ extension Int {
     func sqrt() -> Int {
         Int(Double(self).squareRoot())
     }
+
+    func floor(dividing m: Int) -> Int {
+        let (quotient, remainder) = quotientAndRemainder(dividingBy: m)
+        if remainder != 0 && (self < 0) != (m < 0) {
+            return quotient - 1
+        }
+        return quotient
+    }
     
     func prod(_ value: Int, mod: Int? = nil) -> Int {
         let result: (Int, Int)
